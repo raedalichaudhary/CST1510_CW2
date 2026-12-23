@@ -51,3 +51,7 @@ right.bar_chart(df.groupby(category)[value].mean())
 
 st.subheader(f"Every row: {value}")
 st.line_chart(df[value].reset_index(drop=True))
+
+# My question: which language has the most stars on average?
+st.subheader("Average stars per language")
+st.bar_chart(df.groupby("language")["stargazers_count"].mean())

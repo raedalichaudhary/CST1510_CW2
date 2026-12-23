@@ -27,6 +27,13 @@ search_text = right.text_input("Contains")
 if search_text:
     df = search_records(conn, search_column, search_text)
 
+# filter by stars
+if not df.empty:
+    low, high = int(df["stargazers_count"].min()), int(df["stargazers_count"].max())
+    if low < high:
+        chosen = st.slider("Stars range", low, high, (low, high))
+        df = df[df["stargazers_count"].between(*chosen)]
+
 # sort
 sort_column = st.selectbox("Sort by", df.columns)
 largest_first = st.checkbox("Largest first", value=True)
