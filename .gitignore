@@ -9,3 +9,6 @@ DATA/app.db
 DATA/users.txt
 .streamlit/secrets.toml
 practice/
+streamlit_env/
+.venv/
+__pycache__/
